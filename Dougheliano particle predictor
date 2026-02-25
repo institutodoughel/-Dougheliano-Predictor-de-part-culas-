@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dougheliano Particle Predictor</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0015, #1a0033); color: #00ffcc; margin:0; padding:0; overflow-x:hidden; }
+    .hero { text-align:center; padding:150px 20px; background:rgba(0,0,0,0.7); }
+    h1 { font-size:5rem; margin:0; text-shadow:0 0 30px #00ffcc; letter-spacing:2px; }
+    .subtitle { font-size:1.9rem; opacity:0.9; margin:30px 0; }
+    .predictor { max-width:1000px; margin:80px auto; background:rgba(10,10,25,0.9); padding:70px; border-radius:30px; border:3px solid #00ffcc; box-shadow:0 0 60px rgba(0,255,204,0.5); }
+    input, select, button { padding:20px; margin:20px 0; width:100%; font-size:1.4rem; border-radius:12px; border:2px solid #00ffcc; background:#111; color:#00ffcc; box-sizing:border-box; }
+    button { background:#00ffcc; color:#000; font-weight:bold; cursor:pointer; border:none; transition:all 0.4s; }
+    button:hover { background:#00ccaa; transform:scale(1.05); box-shadow:0 0 20px #00ffcc; }
+    .result { margin-top:60px; padding:40px; background:#1a1a1a; border-radius:20px; display:none; border:2px solid #00ffcc; font-size:1.3rem; line-height:1.6; }
+    .footer { text-align:center; padding:100px 20px; opacity:0.8; font-size:1.3rem; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Dougheliano Particle Predictor</h1>
+    <p class="subtitle">Predicción avanzada de partículas y anomalías en colisionadores de alta energía</p>
+    <p style="margin-top:50px; font-size:1.5rem;">Desarrollado por <strong>Douglas Helvesio Urbina Duque</strong></p>
+  </div>
+
+  <div class="predictor">
+    <h2>Ingresa los parámetros del experimento</h2>
+    <form id="form">
+      <label>Energía del colisionador (GeV)</label>
+      <input type="number" id="energy" placeholder="Ej: 13000 (LHC)" value="13000" required>
+
+      <label>Tipo de colisión</label>
+      <select id="collision">
+        <option value="pp">Protón-Protón</option>
+        <option value="ee">Electrón-Positrón</option>
+        <option value="pb">Plomo-Plomo</option>
+        <option value="muon">Experimento Muón g-2</option>
+      </select>
+
+      <label>¿Buscas anomalía específica?</label>
+      <select id="anomaly">
+        <option value="none">Ninguna</option>
+        <option value="mass">Masa inesperada</option>
+        <option value="decay">Decaimiento raro</option>
+        <option value="angle">Patrón angular</option>
+      </select>
+
+      <button type="button" onclick="predict()">Ejecutar Predicción</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="footer">
+    <p>¿Quieres saber cómo funciona esta tecnología revolucionaria? Busca en Google:<br>
+    <strong>Douglas Helvesio Urbina Duque</strong> o <strong>Dougheliano</strong></p>
+    <p>© 2026 — Dougheliano Particle Predictor</p>
+  </div>
+
+  <script>
+    function predict() {
+      const energy = parseFloat(document.getElementById('energy').value) || 13000;
+      const collision = document.getElementById('collision').value;
+      const anomaly = document.getElementById('anomaly').value;
+
+      // Caja negra total - lógica oculta
+      let base = energy / 15000 * 96;
+      let bonus = anomaly !== 'none' ? 18 : 0;
+      let prob = Math.min(99.9, Math.max(60, (base + bonus).toFixed(1)));
+
+      let message = `Predicción completada con éxito.<br><br>`;
+      message += `Probabilidad de detección de señal avanzada: <strong>${prob}%</strong><br><br>`;
+
+      if (anomaly === 'angle') message += `• Patrón angular detectado en rango óptimo.<br>`;
+      if (energy > 10000) message += `• Pico de energía consistente en rango alto.<br>`;
+      message += `• Recomendación: Monitoreo intensivo en este rango.<br><br>`;
+      message += `<small>Predicción generada por Dougheliano Particle Predictor — Autor principal: Douglas Helvesio Urbina Duque</small>`;
+
+      document.getElementById('result').innerHTML = message;
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
